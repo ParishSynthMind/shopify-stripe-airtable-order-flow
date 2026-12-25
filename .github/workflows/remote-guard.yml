@@ -1,0 +1,14 @@
+name: remote-guard
+
+# Allow-listed git remotes only (playbook R-063): fails if any remote points outside github.com/ParishSynthMind.
+on:
+  push:
+  pull_request:
+
+jobs:
+  remote-guard:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remotes must be github.com/ParishSynthMind only
+        run: bash .github/scripts/git_remote_guard.sh .
